@@ -1,0 +1,66 @@
+import numpy as np
+import cv2 as cv
+import matplotlib.pyplot as plt
+# fan=cv.imread("test4.jpg")
+# plt.imshow(fan[:,:,::-1])
+# #绝对尺寸
+# rows,cols=fan.shape[:2]
+# print(rows,cols)
+# res=cv.resize(fan,(2*cols,2*rows))
+# plt.imshow(res[:,:,::-1])
+# plt.show()
+# #相对尺寸
+# res1=cv.resize(fan,None,fx=0.5,fy=0.5)
+# plt.imshow(res1[:,:,::-1])
+# plt.show()
+# 图像平移
+img1=cv.imread('test4.jpg')
+# rows,cols=img1.shape[:2]
+# M=M=np.float32([[1,0,100],[0,1,50]])
+# dst=cv.warpAffine(img1,M,(cols,rows))
+# fig,axes=plt.subplots(nrows=1,ncols=2,figsize=(10,8),dpi=100)
+# axes[0].imshow(img1[:,:,::-1])
+# axes[0].set_title("原图")
+# axes[1].imshow(dst[:,:,::-1])
+# axes[1].set_title("平移后结果")
+# plt.show()
+#图像旋转
+# M=cv.getRotationMatrix2D((cols/2,rows/2),90,0.5)
+# res3=cv.warpAffine(img1,M,(cols,rows))
+# fig,axes=plt.subplots(nrows=1,ncols=2,figsize=(10,8),dpi=100)
+# axes[0].imshow(img1[:,:,::-1])
+# axes[0].set_title('original')
+# axes[1].imshow(res3[:,:,::-1])
+# axes[1].set_title('rotated')
+# plt.imshow(res3[:,:,::-1])
+# plt.show()
+#仿射变换
+# pts1=np.float32([[50,50],[200,50],[50,200]])
+# pts2=np.float32([[100,100],[200,50],[100,250]])
+# M=cv.getAffineTransform(pts1,pts2)
+# dts=cv.warpAffine(img1,M,(cols,rows))
+# fig,axes=plt.subplots(nrows=1,ncols=2,figsize=(10,8),dpi=100)
+# axes[0].imshow(img1[:,:,::-1])
+# axes[0].set_title('Original')
+# axes[1].imshow(dts[:,:,::-1])
+# axes[1].set_title('Transformed')
+# plt.show()
+#透射变换
+# pts1=np.float32([[56,65],[368,52],[28,387],[389,390]])
+# pts2=np.float32([[100,145],[300,100],[80,290],[310,300]])
+# T=cv.getPerspectiveTransform(pts1,pts2)
+# dst=cv.warpPerspective(img1,T,(cols,rows))
+# fig,axes= plt.subplots(nrows=1,ncols=2,figsize=(10,8),dpi=100)
+# axes[0].imshow(img1[:,:,::-1])
+# axes[0].set_title('Original')
+# axes[1].imshow(dst[:,:,::-1])
+# axes[1].set_title('Transformed')
+# plt.show()
+#金字塔
+imgup=cv.pyrUp(img1)
+imgdown=cv.pyrDown(imgup)
+cv.imshow('imgup',imgup)
+cv.imshow('original',img1)
+cv.imshow('imgdown',imgdown)
+cv.waitKey(0)
+cv.destroyAllWindows()
